@@ -1,15 +1,15 @@
 import { Reveal } from "./motion.jsx";
 import Marquee from "react-fast-marquee";
 import cogLogo from "../assets/COG.svg";
-import csezLogo from "../assets/csez.png";
+import csezLogo from "../assets/csez.webp";
 import eyLogo from "../assets/ey.svg";
 import orionLogo from "../assets/OrionInnovation.webp";
-import servesysLogo from "../assets/servesys.png";
+import servesysLogo from "../assets/servesys.webp";
 import wiproLogo from "../assets/wipro.svg";
 import zellisLogo from "../assets/zellis-logo-white.svg";
 import titanLogo from "../assets/titan-logo.svg";
-import adhilLogo from "../assets/ADHIL LOGO.png";
-import dcnLogo from "../assets/dcn_logo.png";
+import adhilLogo from "../assets/ADHIL LOGO.webp";
+import dcnLogo from "../assets/dcn_logo.webp";
 
 const LOGOS = [
   { name: "Cognizant", src: cogLogo, isBlack: true }, // Naturally dark, needs white in Dark Mode

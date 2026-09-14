@@ -17,11 +17,11 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 // ─── IMPORTS ─────────────────────────────────────────────────────
-import hgLogo from "../assets/ADHIL LOGO.png";
-import imgSedan from "../assets/Tata Tigor EV sedan.png";
-import imgSuv from "../assets/tata nexon ev.png";
-import imgHatchback from "../assets/citroen ec3 EV.png";
-import imgShuttle from "../assets/byd e6 ev.png";
+import hgLogo from "../assets/logo.webp";
+import imgSedan from "../assets/Tata Tigor EV sedan.webp";
+import imgSuv from "../assets/tata nexon ev.webp";
+import imgHatchback from "../assets/citroen ec3 EV.webp";
+import imgShuttle from "../assets/byd e6 ev.webp";
 
 // ─── constants ───────────────────────────────────────────────────
 const SCENE_DURATION = 4200; // ms per scene

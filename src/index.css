@@ -20,6 +20,18 @@ button, a, input, select, textarea, [role="tab"], [role="radio"] {
   touch-action: manipulation;
 }
 
+/* ── Respect OS-level reduced-motion preference ───────────────
+   Shortens/removes animations for users who've opted out at the
+   system level, without touching the default experience. ────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer components {
   .glass {
     @apply backdrop-blur-md bg-white/70 border border-zinc-200/80 dark:bg-card/30 dark:border-white/[0.06] dark:backdrop-blur-xl transition-all duration-300;

@@ -18,6 +18,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MessageCircle, Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { trackEvent } from "./analytics.js";
 
 // ─── Global config ────────────────────────────────────────────────
 export const WEB3FORMS_KEY   = import.meta.env.VITE_WEB3FORMS_KEY || "";
@@ -49,6 +50,7 @@ export function buildWhatsAppMessage(title, fields) {
 
 // ─── Open WhatsApp deep link ──────────────────────────────────────
 export function openWhatsApp(message) {
+  trackEvent("generate_lead", { method: "whatsapp" });
   const encoded = encodeURIComponent(message);
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
   window.open(url, "_blank", "noopener,noreferrer");
@@ -71,7 +73,10 @@ export async function submitToWeb3Forms(subject, fromName, fields) {
   });
   const data = await res.json();
 
-  if (res.ok && data.success) return { ok: true, message: "Success" };
+  if (res.ok && data.success) {
+    trackEvent("generate_lead", { method: "email", form: subject });
+    return { ok: true, message: "Success" };
+  }
   throw new Error(data.message || "Submission failed — please try WhatsApp.");
 }
 

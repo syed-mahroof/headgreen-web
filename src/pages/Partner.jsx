@@ -111,10 +111,11 @@ export default function Partner() {
 
   return (
     <>
-      <SEO 
-        title="Become a Driver Partner | HeadGreen!" 
-        description="Join Kochi's cleanest way to earn. Drive for premium corporate clients like Infopark enterprises with guaranteed trip volumes. Apply as a driver today!" 
-        schemaType="JobPosting" 
+      <SEO
+        title="Become a Driver Partner | HeadGreen!"
+        description="Join Kochi's cleanest way to earn. Drive for premium corporate clients like Infopark enterprises with guaranteed trip volumes. Apply as a driver today!"
+        path="/partner"
+        schemaType="JobPosting"
       />
       <PageHero
         label="Driver & Fleet Partners"

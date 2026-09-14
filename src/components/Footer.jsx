@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { Instagram, Mail, Phone, MapPin } from "lucide-react";
 import { CONTACT, NAV_LINKS } from "../data/site.js";
-import logo from "../assets/logo.png";
+import { trackEvent } from "../utils/analytics.js";
+import logo from "../assets/logo.webp";
 
 const RESOURCE_LINKS = [
   { to: "/airport-transfer", label: "Kochi Airport EV Taxi" },
@@ -87,12 +88,24 @@ export default function Footer() {
             </h4>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Phone size={16} className="text-emerald-500 dark:text-teal-400 mt-0.5 shrink-0" /> 
-                <span className="leading-relaxed">{CONTACT.phone}</span>
+                <Phone size={16} className="text-emerald-500 dark:text-teal-400 mt-0.5 shrink-0" />
+                <a
+                  href={`tel:${CONTACT.phone.replace(/[^0-9+]/g, "")}`}
+                  onClick={() => trackEvent("contact_click", { method: "phone" })}
+                  className="leading-relaxed hover:text-emerald-500 dark:hover:text-teal-400 transition-colors duration-200"
+                >
+                  {CONTACT.phone}
+                </a>
               </li>
               <li className="flex items-start gap-3">
-                <Mail size={16} className="text-emerald-500 dark:text-teal-400 mt-0.5 shrink-0" /> 
-                <span className="leading-relaxed">{CONTACT.email}</span>
+                <Mail size={16} className="text-emerald-500 dark:text-teal-400 mt-0.5 shrink-0" />
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  onClick={() => trackEvent("contact_click", { method: "email" })}
+                  className="leading-relaxed hover:text-emerald-500 dark:hover:text-teal-400 transition-colors duration-200"
+                >
+                  {CONTACT.email}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="text-emerald-500 dark:text-teal-400 mt-0.5 shrink-0" /> 

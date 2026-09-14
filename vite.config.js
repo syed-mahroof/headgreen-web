@@ -6,9 +6,8 @@ export default defineConfig({
   plugins: [
     react(),
     Sitemap({
-      hostname: "https://headgreen.in",
+      hostname: "https://www.headgreen.in",
       dynamicRoutes: [
-        "/",
         "/about",
         "/corporate",
         "/book",
@@ -21,13 +20,31 @@ export default defineConfig({
         "/smartcity-kakkanad",
         "/airport-transfer"
       ],
-      changefreq: "weekly",
-      priority: 0.8,
+      changefreq: {
+        "/": "weekly",
+        "/corporate": "weekly",
+        "/blog": "weekly",
+        "*": "monthly",
+        "/privacy": "yearly",
+        "/terms": "yearly",
+      },
+      priority: {
+        "/": 1.0,
+        "/corporate": 0.9,
+        "/partner": 0.8,
+        "/airport-transfer": 0.8,
+        "/kochi-infopark": 0.8,
+        "/smartcity-kakkanad": 0.8,
+        "/about": 0.7,
+        "/book": 0.7,
+        "*": 0.6,
+        "/privacy": 0.3,
+        "/terms": 0.3,
+      },
       lastmod: new Date(),
       robots: [{
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/dashboard", "/404"]
       }],
     })
   ],

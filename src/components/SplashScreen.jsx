@@ -17,7 +17,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useAnimation } from "framer-motion";
-import logoImg from "../assets/logo.png";
+import logoImg from "../assets/logo.webp";
 
 // ─── Easing constants ─────────────────────────────────────────────
 const FLUID   = [0.22, 1, 0.36, 1];   // custom cubic-bezier

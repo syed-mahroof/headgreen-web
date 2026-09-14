@@ -1,13 +1,16 @@
 import { Link, NavLink } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import useScrolled from "../hooks/useScrolled.js";
 import { NAV_LINKS } from "../data/site.js";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 
 export default function Navbar() {
-  const scrolled = useScrolled(30);
+  // Stay glass/transparent through the hero itself, not just the first
+  // few px of scroll — solidify only once the user has scrolled roughly
+  // past a full first viewport (where the hero ends on most pages).
+  const scrolled = useScrolled(typeof window !== "undefined" ? window.innerHeight * 0.8 : 500);
   const [open, setOpen] = useState(false);
 
   // Prevent scroll when mobile menu is open
@@ -25,10 +28,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out ${
           scrolled || open
-            ? "bg-white/60 dark:bg-[#050816]/60 border-b border-slate-200/40 dark:border-white/[0.04] backdrop-blur-md"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-white/75 dark:bg-[#050816]/75 border-b border-slate-200/50 dark:border-white/[0.06] backdrop-blur-xl backdrop-saturate-150 shadow-[0_1px_24px_-4px_rgba(0,0,0,0.08),inset_0_-1px_0_rgba(255,255,255,0.4)] dark:shadow-[0_1px_24px_-4px_rgba(0,0,0,0.5),inset_0_-1px_0_rgba(255,255,255,0.05)]"
+            : "bg-transparent border-b border-transparent backdrop-blur-sm backdrop-saturate-150"
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
@@ -52,10 +55,10 @@ export default function Navbar() {
                 to={l.to}
                 end={l.to === "/"}
                 className={({ isActive }) =>
-                  `relative px-4 py-2.5 text-sm font-medium transition-colors ${
+                  `relative px-4 py-2.5 text-sm font-medium rounded-full transition-colors ${
                     isActive
                       ? "text-emerald-600 dark:text-primary"
-                      : "text-slate-600 hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
+                      : "text-slate-600 hover:text-emerald-600 hover:bg-slate-900/[0.03] dark:text-zinc-300 dark:hover:text-emerald-400 dark:hover:bg-white/[0.04]"
                   }`
                 }
               >
@@ -81,42 +84,32 @@ export default function Navbar() {
           <div className="hidden lg:block z-50">
             <Link
               to="/corporate"
-              className="btn-primary btn-shine overflow-hidden flex items-center gap-1.5 hover:-translate-y-0.5 transition-transform shadow-[0_4px_20px_-4px_rgba(0,186,124,0.4)] dark:shadow-[0_4px_20px_-4px_rgba(0,232,122,0.4)]"
+              className="btn-primary btn-shine overflow-hidden flex items-center gap-1.5 hover:-translate-y-0.5 active:scale-[0.97] transition-transform shadow-[0_4px_20px_-4px_rgba(0,186,124,0.4)] dark:shadow-[0_4px_20px_-4px_rgba(0,232,122,0.4)]"
             >
               <Zap size={16} /> Request Demo
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/60 bg-white/50 text-slate-700 backdrop-blur-md transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-[#090d1a]/50 dark:text-white/90 lg:hidden"
+          {/* Mobile Toggle — two bars that spring-morph into an X, not a 3-line hamburger */}
+          <motion.button
+            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200/60 bg-white/50 text-slate-700 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-[#090d1a]/50 dark:text-white/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] dark:hover:bg-white/[0.08] lg:hidden"
+            whileTap={{ scale: 0.9 }}
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
           >
-            <AnimatePresence mode="wait">
-              {open ? (
-                <motion.div
-                  key="close"
-                  initial={{ opacity: 0, rotate: -90 }}
-                  animate={{ opacity: 1, rotate: 0 }}
-                  exit={{ opacity: 0, rotate: 90 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X size={20} />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ opacity: 0, rotate: 90 }}
-                  animate={{ opacity: 1, rotate: 0 }}
-                  exit={{ opacity: 0, rotate: -90 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu size={20} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </button>
+            <span className="relative block h-[14px] w-5">
+              <motion.span
+                className="absolute inset-x-0 top-0 h-[2px] rounded-full bg-current"
+                animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              />
+              <motion.span
+                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-current"
+                animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              />
+            </span>
+          </motion.button>
         </div>
       </header>
 
@@ -127,7 +120,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ type: "spring", stiffness: 340, damping: 32 }}
             className="fixed inset-0 top-[72px] z-40 flex flex-col bg-slate-50/95 backdrop-blur-2xl dark:bg-[#050816]/95 lg:hidden"
           >
             <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-8">
@@ -165,7 +158,7 @@ export default function Navbar() {
               <Link
                 to="/corporate"
                 onClick={() => setOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-4 text-lg font-bold text-white shadow-[0_8px_30px_-6px_rgba(0,186,124,0.5)] transition-transform hover:-translate-y-1 dark:bg-primary dark:text-[#050816] dark:shadow-[0_8px_30px_-6px_rgba(0,232,122,0.4)]"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-4 text-lg font-bold text-white shadow-[0_8px_30px_-6px_rgba(0,186,124,0.5)] transition-transform hover:-translate-y-1 active:scale-[0.97] dark:bg-primary dark:text-[#050816] dark:shadow-[0_8px_30px_-6px_rgba(0,232,122,0.4)]"
               >
                 <Zap size={20} /> Request Free Fleet Demo
               </Link>

@@ -1,25 +1,23 @@
 import { Helmet } from "react-helmet-async";
-import { keywordMap } from "../config/keywordMap.js";
 
-export default function SEO({ 
-  title, 
-  description, 
-  keywords,
-  image = "https://headgreen.in/og-image.png", 
-  path = "", 
+const SITE_URL = "https://www.headgreen.in";
+
+export default function SEO({
+  title,
+  description,
+  image = `${SITE_URL}/og-image.png`,
+  path = "",
   type = "website",
   schemaType = null,
   noindex = false,
+  canonical = true,
   faqItems = []
 }) {
   const baseTitle = "HeadGreen! | Premium EV Cab Service & Corporate Taxis in Kochi, Kerala";
   const fullTitle = title ? `${title} | HeadGreen!` : baseTitle;
   const defaultDesc = "Experience zero-emission airport transfers and executive employee transportation. The best premium electric taxi service for Infopark and SmartCity corporate mobility.";
   const finalDesc = description || defaultDesc;
-  const canonicalUrl = `https://headgreen.in${path}`;
-  
-  // Use explicit keywords if provided, else lookup from map, else fallback
-  const finalKeywords = keywords || keywordMap[path] || keywordMap["/"];
+  const canonicalUrl = `${SITE_URL}${path}`;
 
   const getStructuredData = () => {
     const schemas = [
@@ -27,8 +25,8 @@ export default function SEO({
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "HeadGreen!",
-        "url": "https://headgreen.in",
-        "logo": "https://headgreen.in/assets/logo.png",
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/logo.png`,
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+91-85898-44333",
@@ -40,8 +38,8 @@ export default function SEO({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "HeadGreen!",
-        "image": "https://headgreen.in/assets/logo.png",
-        "url": "https://headgreen.in",
+        "image": `${SITE_URL}/logo.png`,
+        "url": SITE_URL,
         "telephone": "+91-85898-44333",
         "description": "Corporate Electric Vehicle mobility vendor specializing in premium electric taxi Kerala, sustainable employee transport, VIP transfers, and carbon-neutral EV fleets.",
         "address": {
@@ -75,15 +73,17 @@ export default function SEO({
     if (path && path !== "/") {
       const pathParts = path.split('/').filter(Boolean);
       let currentPath = "";
-      const breadcrumbItems = pathParts.map((part, index) => {
+      const breadcrumbItems = [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL }
+      ].concat(pathParts.map((part, index) => {
         currentPath += `/${part}`;
         return {
           "@type": "ListItem",
-          "position": index + 1,
-          "name": part.charAt(0).toUpperCase() + part.slice(1).replace(/-/g, " "),
-          "item": `https://headgreen.in${currentPath}`
+          "position": index + 2,
+          "name": part.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
+          "item": `${SITE_URL}${currentPath}`
         };
-      });
+      }));
 
       schemas.push({
         "@context": "https://schema.org",
@@ -100,7 +100,7 @@ export default function SEO({
         "hiringOrganization": {
           "@type": "Organization",
           "name": "HeadGreen Mobility",
-          "sameAs": "https://www.headgreen.in"
+          "sameAs": SITE_URL
         },
         "jobLocation": {
           "@type": "Place",
@@ -143,15 +143,14 @@ export default function SEO({
       {/* Standard Metadata */}
       <title>{fullTitle}</title>
       <meta name="description" content={finalDesc} />
-      <meta name="keywords" content={finalKeywords} />
-      <link rel="canonical" href={canonicalUrl} />
+      {canonical && <link rel="canonical" href={canonicalUrl} />}
       <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={`Corporate employee transportation Ernakulam, VIP transfers, and premium cabs for premium clients. ${finalDesc}`} />
+      <meta property="og:description" content={finalDesc} />
       <meta property="og:image" content={image} />
       <meta property="og:site_name" content="HeadGreen!" />
       <meta property="og:locale" content="en_IN" />
@@ -160,7 +159,7 @@ export default function SEO({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:url" content={canonicalUrl} />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={`Premium electric taxi Kerala and corporate mobility. ${finalDesc}`} />
+      <meta name="twitter:description" content={finalDesc} />
       <meta name="twitter:image" content={image} />
 
       {/* Structured Data / Schema.org */}

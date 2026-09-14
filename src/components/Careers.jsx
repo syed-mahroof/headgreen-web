@@ -112,10 +112,11 @@ export default function Careers() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-white transition-colors duration-500 overflow-hidden">
-      <SEO 
-        title="Join the Fleet - Driver Partner Careers" 
-        description="Drive the best EVs in the market. Join Kochi's zero-emission corporate fleet with guaranteed enterprise payouts and flexible shifts." 
-        schemaType="JobPosting" 
+      <SEO
+        title="Join the Fleet - Driver Partner Careers"
+        description="Drive the best EVs in the market. Join Kochi's zero-emission corporate fleet with guaranteed enterprise payouts and flexible shifts."
+        path="/careers"
+        schemaType="JobPosting"
       />
       {/* 1. DYNAMIC HERO SECTION */}
       <section className="relative px-6 py-24 md:py-32 flex flex-col items-center text-center">
