@@ -140,16 +140,45 @@ function hc(dark) {
   };
 }
 
+// ─── Desktop 3D tilt ─────────────────────────────────────────────
+// Mouse-only, max 6°, written straight to style (no re-render per move).
+// Skipped while the carousel is being dragged and for reduced motion.
+const TILT_MAX = 6;
+const canTilt = () =>
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resetTilt(el) {
+  if (!el) return;
+  el.style.transition = "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)";
+  el.style.transform = "";
+}
+
 // ─── Single Fleet Card ───────────────────────────────────────────
 function FleetCard({ card, index, cardWidth, isActive, onClick }) {
   const contrast = hc(card.hoverTextDark);
+  const tiltRef = useRef(null);
+
+  const onTiltMove = (e) => {
+    const el = tiltRef.current;
+    if (!el || e.pointerType !== "mouse" || !canTilt()) return;
+    if (e.buttons) { resetTilt(el); return; } // dragging the track
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transition = "transform 120ms ease-out";
+    el.style.transform = `perspective(1000px) rotateX(${(-py * TILT_MAX * 2).toFixed(2)}deg) rotateY(${(px * TILT_MAX * 2).toFixed(2)}deg)`;
+  };
 
   return (
     <div
+      ref={tiltRef}
       onClick={onClick}
+      onPointerMove={onTiltMove}
+      onPointerLeave={() => resetTilt(tiltRef.current)}
       // Each card is a fixed-width flex column; overflow VISIBLE so image pops out
       className="relative flex-shrink-0 group outline-none cursor-pointer [-webkit-tap-highlight-color:transparent]"
-      style={{ width: cardWidth, touchAction: "manipulation" }}
+      style={{ width: cardWidth, touchAction: "manipulation", transformStyle: "preserve-3d" }}
       data-active={isActive}
     >
       {/*
@@ -286,6 +315,7 @@ function FleetCard({ card, index, cardWidth, isActive, onClick }) {
           top: -60,           // pull up above the card box
           height: 220,        // total image zone height
           zIndex: 20,
+          transform: "translateZ(40px)", // floats forward when the card tilts
         }}
       >
         {/* Elliptical wheel shadow (studio lighting) */}

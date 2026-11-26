@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useReducedMotion } from "framer-motion";
 import { Reveal, fadeLeft, fadeRight } from "./motion.jsx";
 import { openWhatsApp, buildWhatsAppMessage } from "../utils/formSubmit.jsx";
 import { MapPin, Send } from "lucide-react";
@@ -6,6 +7,7 @@ import { SectionLabel } from "./SectionLabel.jsx";
 
 export default function SmartBooking() {
   const { register, handleSubmit, reset } = useForm();
+  const reduceMotion = useReducedMotion();
   const onSubmit = (data) => {
     openWhatsApp(buildWhatsAppMessage("New Trip Booking", {
       Pickup: data.pickup, Destination: data.destination,
@@ -33,7 +35,16 @@ export default function SmartBooking() {
                 </linearGradient>
               </defs>
               <path d="M40 320 C 120 280, 140 200, 220 180 S 360 100, 360 60"
-                stroke="url(#rt)" strokeWidth="3.5" fill="none" strokeDasharray="8 8" />
+                stroke="url(#rt)" strokeWidth="3.5" fill="none" strokeDasharray="8 8" className="route-flow" />
+              {/* EV on route — loops pickup to drop, eases at both ends */}
+              {!reduceMotion && (
+                <g>
+                  <circle r="14" fill="#10B981" opacity="0.18" />
+                  <circle r="6.5" fill="#ffffff" stroke="#10B981" strokeWidth="3" />
+                  <animateMotion dur="7s" repeatCount="indefinite" calcMode="spline"
+                    keyTimes="0;1" keySplines="0.45 0 0.25 1" path="M40 320 C 120 280, 140 200, 220 180 S 360 100, 360 60" />
+                </g>
+              )}
               <circle cx="40" cy="320" r="8" fill="#10B981" />
               <circle cx="40" cy="320" r="16" stroke="#10B981" strokeWidth="2" fill="none" className="animate-ping" style={{ transformOrigin: '40px 320px', animationDuration: '3s' }} />
               <circle cx="360" cy="60" r="8" fill="#2DD4BF" />
@@ -60,40 +71,40 @@ export default function SmartBooking() {
           <form onSubmit={handleSubmit(onSubmit)} className="card-base mt-8 grid gap-6">
             <div className="grid gap-6 md:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Pickup</label>
-                <input 
+                <label htmlFor="sb-pickup" className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Pickup</label>
+                <input id="sb-pickup"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-white/20 dark:bg-transparent dark:text-white dark:placeholder:text-zinc-500" 
                   placeholder="Kakkanad" 
                   {...register("pickup", { required: true })} 
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Destination</label>
-                <input 
+                <label htmlFor="sb-destination" className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Destination</label>
+                <input id="sb-destination"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-white/20 dark:bg-transparent dark:text-white dark:placeholder:text-zinc-500" 
                   placeholder="Infopark" 
                   {...register("destination", { required: true })} 
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Date</label>
-                <input 
+                <label htmlFor="sb-date" className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Date</label>
+                <input id="sb-date"
                   type="date" 
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-white/20 dark:bg-transparent dark:text-white dark:placeholder:text-zinc-500" 
                   {...register("date", { required: true })} 
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Time</label>
-                <input 
+                <label htmlFor="sb-time" className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Time</label>
+                <input id="sb-time"
                   type="time" 
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 dark:border-white/20 dark:bg-transparent dark:text-white dark:placeholder:text-zinc-500" 
                   {...register("time", { required: true })} 
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Passengers</label>
-                <input 
+                <label htmlFor="sb-passengers" className="mb-1 block text-xs font-semibold tracking-wide text-slate-600 dark:text-zinc-400 uppercase">Passengers</label>
+                <input id="sb-passengers"
                   type="number" 
                   min="1" 
                   defaultValue={1} 

@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Reveal, stagger, fadeUp } from "./motion.jsx";
+import { Reveal, stagger, fadeUp, trackSpotlight } from "./motion.jsx";
 import { SERVICES } from "../data/site.js";
 import { ArrowUpRight, Building2, Plane, Bus, Clock, MapPin, Users } from "lucide-react";
 import { SectionLabel } from "./SectionLabel.jsx";
@@ -115,6 +116,14 @@ const BENTO_SERVICES = [
 ];
 
 export default function Services() {
+  // Mobile: services become a swipe row; track which card is centred for the dots.
+  const [active, setActive] = useState(0);
+  const onTrackScroll = (e) => {
+    const track = e.currentTarget;
+    const step = track.firstElementChild?.offsetWidth + 16 || 1;
+    setActive(Math.min(BENTO_SERVICES.length - 1, Math.round(track.scrollLeft / step)));
+  };
+
   return (
     <section id="services" className="section">
       <Reveal className="mb-12 max-w-2xl">
@@ -131,27 +140,31 @@ export default function Services() {
       {/* Bento Grid */}
       <motion.div
         variants={stagger(0.06)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}
-        className="grid gap-4 md:grid-cols-3 auto-rows-auto"
+        onScroll={onTrackScroll}
+        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:auto-rows-auto md:overflow-visible md:px-0 md:pb-0"
       >
         {BENTO_SERVICES.map(({ icon: Icon, title, desc, span, tall, hero, ring, board, to }) => (
           <MotionLink
             key={title}
+            onPointerMove={trackSpotlight}
             to={to}
             variants={fadeUp}
+            whileHover={{ y: -4, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
+            whileTap={{ scale: 0.98, transition: { duration: 0.12 } }}
             className={[
               "group relative overflow-hidden rounded-3xl p-6 flex flex-col",
+              "w-[82%] shrink-0 snap-start md:w-auto",
               "bg-white border border-slate-200/80 shadow-sm",
               "dark:bg-white/[0.02] dark:border-white/[0.07] dark:shadow-none",
-              "transition-all duration-500 hover:-translate-y-1",
+              "transition-[border-color,box-shadow] duration-500",
               "hover:border-emerald-500/30 dark:hover:border-emerald-500/30",
               "hover:shadow-[0_20px_40px_rgba(16,185,129,0.06)] dark:hover:shadow-[0_20px_40px_rgba(16,185,129,0.06)]",
               span,
-              tall ? "md:row-span-2 min-h-[340px]" : "min-h-[180px]",
+              tall ? "min-h-[220px] md:row-span-2 md:min-h-[340px]" : "min-h-[220px] md:min-h-[180px]",
             ].filter(Boolean).join(" ")}
           >
             {/* Radial glow */}
-            <div className="absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-              style={{ background: "radial-gradient(ellipse at 20% 20%, rgba(16,185,129,0.06) 0%, transparent 70%)" }} />
+            <div className="spotlight absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
             {hero && <RouteMicroVisual />}
 
@@ -199,6 +212,18 @@ export default function Services() {
           </MotionLink>
         ))}
       </motion.div>
+
+      {/* Position dots — mobile swipe row only */}
+      <div aria-hidden="true" className="mt-4 flex justify-center gap-1.5 md:hidden">
+        {BENTO_SERVICES.map((s, i) => (
+          <span
+            key={s.title}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === active ? "w-5 bg-emerald-500" : "w-1.5 bg-slate-300 dark:bg-white/15"
+            }`}
+          />
+        ))}
+      </div>
     </section>
   );
 }

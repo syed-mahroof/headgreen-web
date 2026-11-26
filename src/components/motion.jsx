@@ -36,3 +36,10 @@ export function Reveal({ children, variant = fadeUp, className = "", as = "div",
     </Cmp>
   );
 }
+
+// Pointer-tracked glow for cards using the `.spotlight` layer (index.css).
+export function trackSpotlight(e) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}

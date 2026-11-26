@@ -11,6 +11,15 @@ export default function NetworkMesh({ density = 70 }) {
     let nodes = [];
     let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     let isVisible = false;
+    // Touch devices: fewer points, 30fps, lower pixel density, and no drawing
+    // while the page is scrolling. Desktop keeps the full 60fps mesh.
+    const lite = window.matchMedia("(pointer: coarse)").matches;
+    const frameMs = lite ? 1000 / 30 : 0;
+    const speed = lite ? 2 : 1; // same on-screen speed at half the frame rate
+    let lastFrame = 0;
+    let scrollingUntil = 0;
+    const onScroll = () => { scrollingUntil = performance.now() + 160; };
+    if (lite) dpr = Math.min(dpr, 1.5);
 
     const resize = () => {
       const r = canvas.parentElement.getBoundingClientRect();
@@ -18,7 +27,7 @@ export default function NetworkMesh({ density = 70 }) {
       canvas.width = w * dpr; canvas.height = h * dpr;
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(density, Math.floor((w * h) / 16000));
+      const count = Math.min(lite ? 14 : density, Math.floor((w * h) / 16000));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -27,12 +36,15 @@ export default function NetworkMesh({ density = 70 }) {
       }));
     };
 
-    const tick = () => {
+    const tick = (now = performance.now()) => {
       if (!isVisible) return;
+      raf = requestAnimationFrame(tick);
+      if (now - lastFrame < frameMs - 1 || now < scrollingUntil) return;
+      lastFrame = now;
       ctx.clearRect(0, 0, w, h);
       // nodes
       for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
+        n.x += n.vx * speed; n.y += n.vy * speed;
         if (n.x < 0 || n.x > w) n.vx *= -1;
         if (n.y < 0 || n.y > h) n.vy *= -1;
       }
@@ -57,17 +69,18 @@ export default function NetworkMesh({ density = 70 }) {
         ctx.fillStyle = isDark ? "rgba(34, 197, 94, 0.9)" : "#94a3b8";
         ctx.beginPath(); ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2); ctx.fill();
       }
-      raf = requestAnimationFrame(tick);
     };
 
     resize();
     window.addEventListener("resize", resize, { passive: true });
+    if (lite) window.addEventListener("scroll", onScroll, { passive: true });
 
     // Visibility gating — pause rAF when offscreen to save GPU/battery
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
         if (isVisible) {
+          cancelAnimationFrame(raf);
           raf = requestAnimationFrame(tick);
         } else {
           cancelAnimationFrame(raf);
@@ -80,6 +93,7 @@ export default function NetworkMesh({ density = 70 }) {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
   }, [density]);

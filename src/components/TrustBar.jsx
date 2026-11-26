@@ -38,7 +38,7 @@ export default function TrustBar() {
         <div className="absolute left-0 top-0 z-10 h-full w-24 sm:w-32 bg-gradient-to-r from-slate-100 dark:from-[#050816] to-transparent pointer-events-none" />
         <div className="absolute right-0 top-0 z-10 h-full w-24 sm:w-32 bg-gradient-to-l from-slate-100 dark:from-[#050816] to-transparent pointer-events-none" />
 
-        <Marquee speed={65} gradient={false} pauseOnHover={true} className="flex items-center overflow-hidden">
+        <Marquee speed={38} gradient={false} pauseOnHover={true} className="flex items-center overflow-hidden">
           {LOGOS.map((logo, index) => (
             <div key={`logo-${index}`} className="flex items-center justify-center mx-6 sm:mx-10 lg:mx-12">
               <img

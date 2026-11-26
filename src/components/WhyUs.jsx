@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Reveal, stagger, fadeUp } from "./motion.jsx";
+import { Reveal, stagger, fadeUp, trackSpotlight } from "./motion.jsx";
 import { WHY } from "../data/site.js";
 import { Leaf, ShieldCheck, Route, MapPin, BarChart3, RefreshCw } from "lucide-react";
 import { SectionLabel } from "./SectionLabel.jsx";
@@ -126,20 +126,22 @@ export default function WhyUs() {
         {BENTO_WHY.map(({ icon: Icon, title, desc, span, hero, ontime, tall, circular }) => (
           <motion.div
             key={title}
+            onPointerMove={trackSpotlight}
             variants={fadeUp}
+            whileHover={{ y: -4, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
+            whileTap={{ scale: 0.98, transition: { duration: 0.12 } }}
             className={[
               "group relative overflow-hidden rounded-3xl p-6 flex flex-col",
               "bg-white border border-slate-200/80 shadow-sm",
               "dark:bg-white/[0.02] dark:border-white/[0.07] dark:shadow-none",
-              "transition-all duration-500 hover:-translate-y-1",
+              "transition-[border-color,box-shadow] duration-500",
               "hover:border-emerald-500/30 dark:hover:border-emerald-500/30",
               "hover:shadow-[0_20px_40px_rgba(16,185,129,0.06)] dark:hover:shadow-[0_20px_40px_rgba(16,185,129,0.06)]",
               span,
               tall ? "md:row-span-2 min-h-[300px]" : "min-h-[160px]",
             ].filter(Boolean).join(" ")}
           >
-            <div className="absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-              style={{ background: "radial-gradient(ellipse at 20% 20%, rgba(16,185,129,0.06) 0%, transparent 70%)" }} />
+            <div className="spotlight absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
             {hero && <EcoRing />}
             {circular && <CircularSpinRing />}

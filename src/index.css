@@ -19,6 +19,14 @@ button, a, input, select, textarea, [role="tab"], [role="radio"] {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+/* Long-press on a control shouldn't select its label */
+button, [role="button"] { -webkit-user-select: none; user-select: none; }
+
+/* iOS zooms into any field under 16px on focus and never zooms back.
+   !important because forms use text-sm utilities, which outrank element selectors. */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}
 
 /* ── Respect OS-level reduced-motion preference ───────────────
    Shortens/removes animations for users who've opted out at the
@@ -40,10 +48,10 @@ button, a, input, select, textarea, [role="tab"], [role="radio"] {
     @apply glass rounded-3xl p-6 transition-all duration-500 hover:border-emerald-500/20 hover:-translate-y-1 hover:bg-white/90 dark:hover:bg-white/[0.03] hover:shadow-[0_20px_40px_rgba(16,185,129,0.05)] dark:hover:shadow-[0_20px_40px_rgba(16,185,129,0.03)];
   }
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 font-semibold text-black transition hover:shadow-glow hover:-translate-y-0.5;
+    @apply relative inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 font-semibold text-black transition hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97];
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-100/50 px-6 py-3 font-semibold text-zinc-700 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.02] dark:text-white dark:hover:bg-white/[0.06] dark:hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-100/50 px-6 py-3 font-semibold text-zinc-700 transition hover:bg-zinc-200/60 hover:text-zinc-900 dark:border-white/10 dark:bg-white/[0.02] dark:text-white dark:hover:bg-white/[0.06] dark:hover:text-white active:scale-[0.97];
   }
   .input-base {
     @apply w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/20 dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:placeholder:text-muted transition-colors duration-300;
@@ -77,6 +85,37 @@ button, a, input, select, textarea, [role="tab"], [role="radio"] {
   pointer-events: none;
   mix-blend-mode: overlay;
 }
+
+/* ── Browser surfaces in brand colour ─────────────────────── */
+::selection { background: rgba(16,185,129,0.28); color: inherit; }
+:focus-visible { outline: 2px solid #10b981; outline-offset: 3px; }
+/* Text fields draw their own focus ring (focus:ring utilities); sliders and
+   checkboxes don't, so they keep the outline above. */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus-visible,
+select:focus-visible, textarea:focus-visible { outline: none; }
+
+/* ── Cursor spotlight for bento cards (Magic UI "Magic Card" pattern).
+   --mx/--my are set on pointermove by trackSpotlight() in motion.jsx. ── */
+.spotlight {
+  background: radial-gradient(420px circle at var(--mx, 20%) var(--my, 20%), rgba(16,185,129,0.09), transparent 65%);
+}
+
+/* ── Border beam (Magic UI "Border Beam" pattern): a short emerald light
+   that travels the card edge. Pure CSS, masked to a 1px ring. ─────────── */
+@property --beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.beam-border { position: relative; }
+.beam-border::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--beam-angle), transparent 0 80%, rgba(16,185,129,0.9) 92%, rgba(45,212,191,0.9) 96%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: beam-spin 7s linear infinite; pointer-events: none; z-index: 2;
+}
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+
+/* ── Flowing dashed route (live map) ───────────────────────── */
+.route-flow { animation: route-flow 1.6s linear infinite; }
+@keyframes route-flow { to { stroke-dashoffset: -32; } }
 
 /* Custom range slider styling */
 .custom-range {

@@ -6,20 +6,28 @@ import { SectionLabel } from "./SectionLabel.jsx";
 import fleetLight from '../assets/Light.webp';
 import fleetDark from '../assets/Dark.webp';
 
+// Staggered blur-in (React Bits "Blur Text" / motion-primitives pattern),
+// applied per block so the headline markup and SEO text stay untouched.
+const heroGroup = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } };
+const heroItem = {
+  hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
+
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-50/40 via-slate-50/60 to-white dark:bg-none dark:bg-[#050816]">
+    <section className="relative isolate -mt-20 overflow-hidden bg-gradient-to-br from-emerald-50/40 via-slate-50/60 to-white dark:bg-none dark:bg-[#050816]">
       <NetworkMesh density={110} />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-20 lg:grid-cols-2 lg:pt-32">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-        >
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-6 pb-24 pt-40 lg:grid-cols-2 lg:pt-52">
+        <motion.div variants={heroGroup} initial="hidden" animate="show">
+          <motion.div variants={heroItem}>
           <SectionLabel variant="slash">
             <span className="font-syne tracking-[0.22em] text-xs font-bold uppercase text-slate-500 dark:text-zinc-400">
               Drive <span className="text-emerald-500">Green</span>, Live <span className="text-emerald-500">Clean</span>
             </span>
           </SectionLabel>
-          <h1 className="mt-6 font-display text-4xl font-light tracking-tight text-slate-900 dark:text-white leading-[1.05] md:text-5xl lg:text-6xl">
+          </motion.div>
+          <motion.h1 variants={heroItem} className="mt-6 font-display text-4xl font-light tracking-tight text-slate-900 dark:text-white leading-[1.05] md:text-5xl lg:text-6xl">
             <span className="whitespace-nowrap">HeadGreen!<sup className="text-[0.4em] font-medium align-super opacity-70">&trade;</sup></span><br />
             Kochi's Premier Corporate EV Fleet<br />
             for{" "}
@@ -28,11 +36,11 @@ export default function Hero() {
               <span className="text-emerald-500 dark:text-emerald-400">Employee Transport.</span>
               <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 opacity-60" />
             </span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-zinc-400">
+          </motion.h1>
+          <motion.p variants={heroItem} className="mt-6 max-w-xl text-lg text-slate-600 dark:text-zinc-400">
             Dedicated EV fleets for Infopark and SmartCity enterprises. Reliable, 100% zero-emission daily pickups that help your company hit its ESG goals.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          </motion.p>
+          <motion.div variants={heroItem} className="mt-8 flex flex-wrap gap-4">
             <Link to="/corporate" className="btn-primary btn-shine overflow-hidden">
               Get a Free Fleet Demo <ArrowRight size={18} />
             </Link>
@@ -43,9 +51,9 @@ export default function Hero() {
               }}
               className="btn-ghost"
             >Explore Services</button>
-          </div>
+          </motion.div>
 
-          <div className="mt-12 grid max-w-md grid-cols-1 sm:grid-cols-3 gap-3">
+          <motion.div variants={heroItem} className="mt-12 grid max-w-md grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               { value: "20+",    unit: "EV Fleet",       detail: "On road today" },
               { value: "22",    unit: "min",       detail: "Avg pickup ETA" },
@@ -59,7 +67,7 @@ export default function Hero() {
                 <div className="mt-1.5 text-[10px] text-slate-400 dark:text-zinc-600 leading-tight tracking-wide">{detail}</div>
               </div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
         <motion.div
@@ -67,9 +75,9 @@ export default function Hero() {
           className="relative flex items-center justify-center"
         >
           <div className="absolute h-80 w-80 rounded-full bg-primary/20 opacity-30 dark:opacity-100 blur-3xl" />
-          <div className="bg-white dark:bg-[#050816] rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-xl shadow-slate-200/40 dark:shadow-[0_0_40px_rgba(16,185,129,0.15)] overflow-hidden relative animate-float max-w-lg">
-            <img src={fleetLight} alt="Tata Nexon EV Corporate Fleet vehicle providing premium airport transfers in Cochin" width="1312" height="809" fetchpriority="high" decoding="async" className="block dark:hidden w-full h-full object-cover transition-opacity duration-500" />
-            <img src={fleetDark} alt="Tata Nexon EV Corporate Fleet vehicle providing premium airport transfers in Cochin" width="1312" height="809" fetchpriority="high" decoding="async" className="hidden dark:block w-full h-full object-cover transition-opacity duration-500" />
+          <div className="beam-border bg-white dark:bg-[#050816] rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-xl shadow-slate-200/40 dark:shadow-[0_0_40px_rgba(16,185,129,0.15)] overflow-hidden relative animate-float max-w-lg">
+            <img src={fleetLight} alt="Tata Nexon EV Corporate Fleet vehicle providing premium airport transfers in Cochin" width="1312" height="809" fetchPriority="high" decoding="async" className="block dark:hidden w-full h-full object-cover transition-opacity duration-500" />
+            <img src={fleetDark} alt="Tata Nexon EV Corporate Fleet vehicle providing premium airport transfers in Cochin" width="1312" height="809" fetchPriority="high" decoding="async" className="hidden dark:block w-full h-full object-cover transition-opacity duration-500" />
             <div className="mt-3 px-2 pb-3 space-y-2">
               <div className="flex items-center justify-between text-xs tracking-wider uppercase font-mono">
                 <div className="text-muted">HeadGreen Fleet</div>

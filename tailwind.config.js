@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: "class",
+  // Touch screens fake :hover on tap and leave it stuck (cards stay lifted).
+  // This compiles every hover: utility behind @media (hover: hover).
+  future: { hoverOnlyWhenSupported: true },
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
