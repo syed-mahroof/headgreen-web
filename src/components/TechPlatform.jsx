@@ -50,7 +50,7 @@ export default function TechPlatform() {
               className="mt-4 flex items-center gap-2 px-1"
             >
               <span className="h-1 w-4 rounded-full bg-emerald-500" />
-              <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-500 tracking-wide">
+              <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 tracking-wide">
                 Showing: <span className="text-emerald-500 dark:text-emerald-400 font-semibold">{TECH_FEATURES[activeIdx].title}</span>
               </span>
             </motion.div>
@@ -86,8 +86,8 @@ export default function TechPlatform() {
                   <div className={[
                     "relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-mono font-bold transition-all duration-300",
                     isActive
-                      ? "bg-emerald-500 text-white shadow-[0_0_12px_rgba(16,185,129,0.4)]"
-                      : "bg-slate-100 dark:bg-white/[0.05] text-slate-500 dark:text-zinc-500 group-hover:bg-slate-200 dark:group-hover:bg-white/[0.08]",
+                      ? "bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.4)]"
+                      : "bg-slate-100 dark:bg-white/[0.05] text-slate-500 dark:text-zinc-400 group-hover:bg-slate-200 dark:group-hover:bg-white/[0.08]",
                   ].join(" ")}>
                     {String(i + 1).padStart(2, "0")}
                   </div>
@@ -109,7 +109,7 @@ export default function TechPlatform() {
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.25 }}
-                          className="mt-1.5 text-xs text-slate-500 dark:text-zinc-500 leading-relaxed overflow-hidden"
+                          className="mt-1.5 text-xs text-slate-500 dark:text-zinc-400 leading-relaxed overflow-hidden"
                         >
                           {FEATURE_DESCS[i]}
                         </motion.p>

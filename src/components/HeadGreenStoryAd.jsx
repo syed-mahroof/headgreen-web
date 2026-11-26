@@ -48,7 +48,7 @@ function Scene1() {
       </div>
       <div className="hg-s1-headline text-slate-600 dark:text-white/60" style={{ animationDelay: "0.9s" }}>
         Kochi's tech workforce deserves a<br />
-        <strong className="text-[#00e87a]">smarter, cleaner commute.</strong>
+        <strong className="text-emerald-700 dark:text-[#00e87a]">smarter, cleaner commute.</strong>
       </div>
     </div>
   );
@@ -64,7 +64,7 @@ function Scene2() {
   return (
     <>
       <div className="hg-s2-title text-slate-900 dark:text-white" style={{ animationName: "hgFadeUp", animationDuration: "0.5s", animationFillMode: "both" }}>
-        Numbers that <span className="text-[#00e87a]">speak for themselves</span>
+        Numbers that <span className="text-emerald-700 dark:text-[#00e87a]">speak for themselves</span>
       </div>
       <div className="hg-stats-grid">
         {stats.map((s) => (
@@ -73,7 +73,7 @@ function Scene2() {
             className="hg-stat-card bg-slate-900/5 dark:bg-white/5 border border-emerald-500/20 backdrop-blur-md"
             style={{ animationName: "hgCardIn", animationDuration: "0.5s", animationDelay: s.delay, animationFillMode: "both" }}
           >
-            <div className="hg-stat-num text-[#00e87a]">{s.num}</div>
+            <div className="hg-stat-num text-emerald-700 dark:text-[#00e87a]">{s.num}</div>
             <div className="hg-stat-label text-slate-600 dark:text-white/60">{s.label}</div>
             <div className="hg-stat-sub text-slate-600 dark:text-white/60">{s.sub}</div>
           </div>
@@ -93,7 +93,7 @@ function Scene3() {
   return (
     <>
       <div className="hg-s3-title text-slate-900 dark:text-white" style={{ animationName: "hgFadeUp", animationDuration: "0.5s", animationFillMode: "both" }}>
-        Zero emissions, <span className="text-[#00e87a]">uncompromised comfort</span>
+        Zero emissions, <span className="text-emerald-700 dark:text-[#00e87a]">uncompromised comfort</span>
       </div>
       <div className="hg-s3-sub text-slate-600 dark:text-white/60" style={{ animationName: "hgFadeUp", animationDuration: "0.5s", animationDelay: "0.18s", animationFillMode: "both" }}>
         Four vehicle classes · all-electric · all premium
@@ -107,7 +107,7 @@ function Scene3() {
           >
             <img src={imgSrc} alt={`${name} Corporate EV Fleet Kerala`} className="hg-fleet-img" />
             <div className="hg-fleet-name text-slate-600 dark:text-white/60">{name}</div>
-            <div className="hg-fleet-badge text-[#00e87a] bg-emerald-500/10">{badge}</div>
+            <div className="hg-fleet-badge text-emerald-700 dark:text-[#00e87a] bg-emerald-500/10">{badge}</div>
           </div>
         ))}
       </div>
@@ -125,7 +125,7 @@ function Scene4() {
   return (
     <>
       <div className="hg-s4-title text-slate-900 dark:text-white" style={{ animationName: "hgFadeUp", animationDuration: "0.5s", animationFillMode: "both" }}>
-        AI that manages your fleet <span className="text-[#00e87a]">in real time</span>
+        AI that manages your fleet <span className="text-emerald-700 dark:text-[#00e87a]">in real time</span>
       </div>
       <div className="hg-tech-list">
         {tech.map((t, i) => (
@@ -147,7 +147,7 @@ function Scene5() {
   return (
     <>
       <div className="hg-s5-title text-slate-900 dark:text-white" style={{ animationName: "hgFadeUp", animationDuration: "0.5s", animationFillMode: "both" }}>
-        Built circular. <span className="text-[#00e87a]">Built to last.</span>
+        Built circular. <span className="text-emerald-700 dark:text-[#00e87a]">Built to last.</span>
       </div>
       <div className="hg-eco-split">
         {/* Solar card */}
@@ -202,7 +202,7 @@ function Scene6({ onCtaClick }) {
         className="hg-cta-main text-slate-900 dark:text-white"
         style={{ animationName: "hgFadeUp", animationDuration: "0.6s", animationDelay: "0.1s", animationFillMode: "both" }}
       >
-        Ready to electrify<br /><span className="text-[#00e87a]">your fleet?</span>
+        Ready to electrify<br /><span className="text-emerald-700 dark:text-[#00e87a]">your fleet?</span>
       </div>
       <div
         className="hg-cta-sub text-slate-600 dark:text-white/60"
@@ -678,7 +678,7 @@ export default function HeadGreenStoryAd() {
 
         {/* Hover pause badge */}
         <div className="hg-hover-hint">
-          <span className="hg-pause-badge bg-white/80 dark:bg-black/60 text-[#00e87a] border border-[#00e87a]/30 backdrop-blur-md">⏸ Paused — reading</span>
+          <span className="hg-pause-badge bg-white/80 dark:bg-black/60 text-emerald-700 dark:text-[#00e87a] border border-[#00e87a]/30 backdrop-blur-md">⏸ Paused — reading</span>
         </div>
 
         {/* Scenes */}

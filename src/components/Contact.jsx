@@ -28,7 +28,7 @@ export default function Contact() {
                 <Icon size={18} className="relative z-10" />
               </div>
               <div>
-                <div className="text-slate-400 dark:text-zinc-500 text-xs font-semibold tracking-wider uppercase">{label}</div>
+                <div className="text-slate-500 dark:text-zinc-400 text-xs font-semibold tracking-wider uppercase">{label}</div>
                 {href ? (
                   <a
                     href={href}

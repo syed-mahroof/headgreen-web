@@ -64,7 +64,7 @@ export default function Hero() {
                   <span className="font-mono text-2xl font-bold leading-none text-emerald-500 dark:text-[#00e87a] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors duration-300">{value}</span>
                   <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-500">{unit}</span>
                 </div>
-                <div className="mt-1.5 text-[10px] text-slate-400 dark:text-zinc-600 leading-tight tracking-wide">{detail}</div>
+                <div className="mt-1.5 text-[10px] text-slate-500 dark:text-zinc-400 leading-tight tracking-wide">{detail}</div>
               </div>
             ))}
           </motion.div>
@@ -85,7 +85,7 @@ export default function Hero() {
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" /> Live
                 </div>
               </div>
-              <p className="text-[9px] leading-relaxed tracking-widest text-slate-400/60 dark:text-zinc-600/70 uppercase font-mono border-t border-slate-100 dark:border-white/[0.04] pt-2">
+              <p className="text-[9px] leading-relaxed tracking-widest text-slate-500 dark:text-zinc-400/80 uppercase font-mono border-t border-slate-100 dark:border-white/[0.04] pt-2">
                 100% Electric &amp; Solar-Powered
               </p>
             </div>

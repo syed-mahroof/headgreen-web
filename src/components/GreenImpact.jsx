@@ -42,7 +42,7 @@ function RadialArc({ value, max = 100000, label = "kg CO₂ Saved" }) {
           {Math.round(value / 1000)}k
         </text>
       </svg>
-      <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500 -mt-1">{label}</span>
+      <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-400 -mt-1">{label}</span>
     </div>
   );
 }
@@ -52,7 +52,7 @@ function FuelBar({ value, max = 50000 }) {
   const pct = Math.min((value / max) * 100, 100);
   return (
     <div className="mt-4 space-y-2">
-      <div className="flex justify-between text-[9px] font-mono font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">
+      <div className="flex justify-between text-[9px] font-mono font-semibold text-slate-400 dark:text-zinc-400 uppercase tracking-widest">
         <span>0 L</span><span>{Math.round(max / 1000)}k L</span>
       </div>
       <div className="relative h-3 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
@@ -76,7 +76,7 @@ function FuelBar({ value, max = 50000 }) {
       </div>
       <div className="text-right font-mono text-sm font-bold text-teal-500 dark:text-teal-400">
         <CountUp end={value} duration={1.3} separator="," preserveValue />
-        <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 ml-1">litres / yr</span>
+        <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-400 ml-1">litres / yr</span>
       </div>
     </div>
   );
@@ -128,7 +128,7 @@ function ManufacturingVoid({ employees, trees }) {
             <path d="M15 12L12 15" />
           </svg>
         </div>
-        <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-slate-500 dark:text-emerald-500/70">
+        <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-slate-500 dark:text-emerald-400/80">
           Circular Infrastructure Offset
         </span>
       </div>
@@ -136,14 +136,14 @@ function ManufacturingVoid({ employees, trees }) {
       <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8">
         {/* Left Column: Data Point */}
         <div className="shrink-0">
-          <div className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500 mb-1.5">
+          <div className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-400 mb-1.5">
             Manufacturing Footprint Avoided
           </div>
           <div className="flex items-baseline gap-1">
             <span className="text-4xl font-mono font-bold tracking-tighter text-emerald-600 dark:text-emerald-400">
               ~{avoidedEmissions.toLocaleString()}
             </span>
-            <span className="text-xl font-medium text-emerald-600/70 dark:text-emerald-400/70">t</span>
+            <span className="text-xl font-medium text-emerald-700 dark:text-emerald-400/80">t</span>
           </div>
         </div>
 
@@ -184,13 +184,13 @@ export default function GreenImpact() {
         <div className="w-full lg:w-1/2">
           <div className="mb-6 flex items-end justify-between">
             <div>
-              <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500 block mb-1">Employees</span>
+              <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-400 block mb-1">Employees</span>
               <span className="text-6xl font-mono font-bold tracking-tighter text-emerald-500 dark:text-emerald-400 tabular-nums">
                 {employees.toLocaleString()}
               </span>
             </div>
             <div className="text-right">
-              <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500 block mb-1">Per year</span>
+              <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-400 block mb-1">Per year</span>
               <span className="text-xs font-mono text-slate-500 dark:text-zinc-400">
                 {Math.round(co2 / 1000)}t CO₂ · {Math.round(fuel / 1000)}k L · {trees} trees
               </span>
@@ -204,7 +204,7 @@ export default function GreenImpact() {
               background: `linear-gradient(to right, #10b981 0%, #10b981 ${((employees - 10) / (2000 - 10)) * 100}%, var(--track-color) ${((employees - 10) / (2000 - 10)) * 100}%, var(--track-color) 100%)`
             }}
           />
-          <div className="mt-2 flex justify-between text-[10px] font-mono text-slate-400 dark:text-zinc-600">
+          <div className="mt-2 flex justify-between text-[10px] font-mono text-slate-500 dark:text-zinc-400">
             <span>10</span><span>2,000</span>
           </div>
 
@@ -221,10 +221,10 @@ export default function GreenImpact() {
             <div className="flex-1 w-full">
               <div className="text-2xl font-mono font-bold tracking-tighter text-slate-900 dark:text-white flex items-baseline justify-center sm:justify-start">
                 <CountUp end={co2} duration={1.2} separator="," preserveValue />
-                <span className="text-base ml-1 text-slate-400 dark:text-zinc-500 font-normal">kg</span>
+                <span className="text-base ml-1 text-slate-400 dark:text-zinc-400 font-normal">kg</span>
               </div>
               <div className="text-[10px] uppercase tracking-widest font-semibold text-emerald-600 dark:text-emerald-500 mt-1">CO₂ Saved / yr</div>
-              <div className="mt-2 text-xs text-slate-400 dark:text-zinc-600 leading-relaxed">
+              <div className="mt-2 text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
                 Tailpipe savings from switching to HeadGreen's solar-charged, second-life EV fleet — without the industrial carbon burden of new vehicle production.
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function GreenImpact() {
               <Droplets size={16} className="text-teal-500" />
               <div className="text-2xl font-mono font-bold tracking-tighter text-slate-900 dark:text-white">
                 <CountUp end={fuel} duration={1.2} separator="," preserveValue />
-                <span className="text-base ml-1 text-slate-400 dark:text-zinc-500 font-normal">L</span>
+                <span className="text-base ml-1 text-slate-400 dark:text-zinc-400 font-normal">L</span>
               </div>
             </div>
             <div className="text-[10px] uppercase tracking-widest font-semibold text-teal-600 dark:text-teal-500 mb-1">Fuel Saved / yr</div>

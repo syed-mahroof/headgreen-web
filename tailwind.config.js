@@ -12,7 +12,8 @@ export default {
         secondary: "#4ADE80",
         bg: "#050816",
         card: "#0F172A",
-        muted: "#94A3B8",
+        // Theme-aware (see --muted in index.css): slate-400 on dark, slate-500 on light
+        muted: "rgb(var(--muted) / <alpha-value>)",
       },
       borderRadius: { "3xl": "24px" },
       fontFamily: {

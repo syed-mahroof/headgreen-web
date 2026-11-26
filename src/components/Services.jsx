@@ -57,7 +57,7 @@ function CapacityRing({ pct = 78, label = "Fleet Usage" }) {
         </svg>
         <span className="absolute text-sm font-mono font-bold text-emerald-500 dark:text-emerald-400">{pct}%</span>
       </div>
-      <span className="text-[10px] uppercase tracking-widest font-medium text-slate-500 dark:text-zinc-500">{label}</span>
+      <span className="text-[10px] uppercase tracking-widest font-medium text-slate-500 dark:text-zinc-400">{label}</span>
     </div>
   );
 }
@@ -68,7 +68,7 @@ function LiveChip({ count, label }) {
     <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 px-3 py-1">
       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
       <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">{count}</span>
-      <span className="text-[10px] uppercase tracking-wide text-emerald-600/70 dark:text-emerald-500/70">{label}</span>
+      <span className="text-[10px] uppercase tracking-wide text-emerald-700 dark:text-emerald-400/80">{label}</span>
     </div>
   );
 }
@@ -79,7 +79,7 @@ function DepartureBoard() {
   return (
     <div className="mt-auto pt-4 space-y-1.5">
       {rows.map((r, i) => (
-        <div key={r} className="flex items-center justify-between font-mono text-[10px] text-slate-400 dark:text-zinc-600">
+        <div key={r} className="flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-zinc-400">
           <span>{r}</span>
           <span className={i === 0 ? "text-emerald-500" : ""}>{i === 0 ? "ON TIME" : i === 1 ? "12:30" : "16:45"}</span>
         </div>
@@ -181,7 +181,7 @@ export default function Services() {
                     hero ? "text-xl" : "text-base",
                   ].join(" ")}>{title}</h3>
                   <p className={[
-                    "mt-1.5 text-slate-500 dark:text-zinc-500 leading-relaxed",
+                    "mt-1.5 text-slate-500 dark:text-zinc-400 leading-relaxed",
                     hero ? "text-sm max-w-sm" : "text-xs",
                   ].join(" ")}>{desc}</p>
                 </div>

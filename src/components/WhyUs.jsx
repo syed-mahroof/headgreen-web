@@ -9,7 +9,7 @@ function OnTimeBar({ pct = 98 }) {
   return (
     <div className="mt-auto pt-5">
       <div className="flex items-end justify-between mb-2">
-        <span className="text-[10px] uppercase tracking-widest font-medium text-slate-500 dark:text-zinc-500">On-time Rate</span>
+        <span className="text-[10px] uppercase tracking-widest font-medium text-slate-500 dark:text-zinc-400">On-time Rate</span>
         <span className="font-mono text-xs font-bold text-emerald-500 dark:text-emerald-400">{pct}%</span>
       </div>
       <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
@@ -35,7 +35,7 @@ function OnTimeBar({ pct = 98 }) {
                   background: i === currentDayIndex ? "linear-gradient(to top, #10B981, #2DD4BF)" : "rgba(16,185,129,0.25)",
                 }}
               />
-              <span className="text-[8px] text-slate-400 dark:text-zinc-600 font-mono">{d}</span>
+              <span className="text-[8px] text-slate-500 dark:text-zinc-400 font-mono">{d}</span>
             </div>
           );
         })}
@@ -76,7 +76,7 @@ function EmissionChip() {
   return (
     <div className="mt-6 inline-flex w-fit self-start items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-500/20 bg-emerald-50 dark:bg-emerald-500/10 px-4 py-1.5">
       <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">0g</span>
-      <span className="text-[10px] uppercase tracking-widest text-emerald-600/70 dark:text-emerald-500/60">Tailpipe CO₂ / Ride</span>
+      <span className="text-[10px] uppercase tracking-widest text-emerald-700 dark:text-emerald-400/80">Tailpipe CO₂ / Ride</span>
     </div>
   );
 }
@@ -157,7 +157,7 @@ export default function WhyUs() {
                   hero ? "text-xl" : "text-base",
                 ].join(" ")}>{title}</h3>
                 <p className={[
-                  "mt-1.5 text-slate-500 dark:text-zinc-500 leading-relaxed",
+                  "mt-1.5 text-slate-500 dark:text-zinc-400 leading-relaxed",
                   hero ? "text-sm" : "text-xs",
                 ].join(" ")}>{desc}</p>
               </div>

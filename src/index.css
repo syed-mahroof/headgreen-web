@@ -4,7 +4,9 @@
 
 :root {
   color-scheme: light dark;
+  --muted: 100 116 139;   /* slate-500: 4.8:1 on white */
 }
+.dark { --muted: 148 163 184; } /* slate-400: 7.4:1 on navy */
 
 html, body, #root { height: 100%; }
 body {
@@ -117,6 +119,22 @@ select:focus-visible, textarea:focus-visible { outline: none; }
 .route-flow { animation: route-flow 1.6s linear infinite; }
 @keyframes route-flow { to { stroke-dashoffset: -32; } }
 
+/* ── Light-mode text contrast ──────────────────────────────────
+   Many accents were tuned for the navy theme (emerald-400/500 etc.) and
+   have no light variant, so on white they sit at ~1.8–3.8:1. In light mode
+   only, map them to their -700 shade (~5:1). :where() keeps specificity at a
+   single class, so hover:/group-hover: and other state colours still win. */
+:where(html:not(.dark)) .text-emerald-400,
+:where(html:not(.dark)) .text-emerald-500,
+:where(html:not(.dark)) .text-emerald-600 { color: #047857; }
+:where(html:not(.dark)) .text-teal-400,
+:where(html:not(.dark)) .text-teal-500,
+:where(html:not(.dark)) .text-teal-600 { color: #0f766e; }
+:where(html:not(.dark)) .text-lime-600 { color: #4d7c0f; }
+:where(html:not(.dark)) .text-amber-600 { color: #b45309; }
+:where(html:not(.dark)) .text-slate-400 { color: #64748b; }
+:where(html:not(.dark)) .text-zinc-400 { color: #71717a; }
+
 /* Custom range slider styling */
 .custom-range {
   --track-color: #e2e8f0;
@@ -168,6 +186,16 @@ select:focus-visible, textarea:focus-visible { outline: none; }
   transform: scale(1.2);
   box-shadow: 0 0 14px #10b981, 0 0 25px rgba(16, 185, 129, 0.6);
 }
+
+/* Keyboard focus on the slider: ring the thumb (the track itself is 2px) */
+.custom-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px #050816, 0 0 0 6px #10b981, 0 0 18px rgba(16, 185, 129, 0.6);
+}
+.custom-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px #050816, 0 0 0 6px #10b981, 0 0 18px rgba(16, 185, 129, 0.6);
+}
+html:not(.dark) .custom-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 6px #10b981; }
+html:not(.dark) .custom-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 6px #10b981; }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }

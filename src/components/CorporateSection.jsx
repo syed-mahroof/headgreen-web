@@ -30,7 +30,7 @@ function OverviewTab() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         {stats.map((s) => (
           <div key={s.label} className="rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] p-3">
-            <div className="text-[10px] text-slate-400 dark:text-zinc-500 uppercase tracking-wider font-medium">{s.label}</div>
+            <div className="text-[10px] text-slate-500 dark:text-zinc-400 uppercase tracking-wider font-medium">{s.label}</div>
             <div className="mt-1 text-2xl font-mono font-bold tracking-tighter text-slate-900 dark:text-white">{s.value}</div>
             <div className={`mt-0.5 text-[10px] font-semibold font-mono ${s.up ? "text-emerald-500" : "text-red-400"}`}>
               {s.delta} today
@@ -41,7 +41,7 @@ function OverviewTab() {
       {/* Live trip feed */}
       <div className="rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] overflow-hidden">
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-200 dark:border-white/[0.05]">
-          <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500">Live Trip Feed</span>
+          <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-500 dark:text-zinc-400">Live Trip Feed</span>
           <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-500">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> LIVE
           </span>
@@ -50,11 +50,11 @@ function OverviewTab() {
           <div key={f.plate} className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100 dark:border-white/[0.03] last:border-b-0">
             <div>
               <div className="text-[11px] font-mono font-semibold text-slate-700 dark:text-zinc-200">{f.plate}</div>
-              <div className="text-[10px] text-slate-400 dark:text-zinc-600 mt-0.5">{f.route}</div>
+              <div className="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5">{f.route}</div>
             </div>
             <div className="flex flex-col items-end gap-1">
               <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${statusColor[f.status]}`}>{f.status}</span>
-              <span className="text-[9px] font-mono text-slate-400 dark:text-zinc-600">{f.time}</span>
+              <span className="text-[9px] font-mono text-slate-500 dark:text-zinc-400">{f.time}</span>
             </div>
           </div>
         ))}
@@ -90,9 +90,9 @@ function FleetTab() {
     <motion.div key="fleet" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
       <div className="rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] overflow-hidden">
         <div className="grid grid-cols-[1fr_auto_auto] gap-x-4 px-4 py-2 border-b border-slate-200 dark:border-white/[0.05]">
-          <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-600">Vehicle</span>
-          <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-600 text-center">Batt.</span>
-          <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-600 text-center">Trips</span>
+          <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-500 dark:text-zinc-400">Vehicle</span>
+          <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-500 dark:text-zinc-400 text-center">Batt.</span>
+          <span className="text-[9px] uppercase tracking-widest font-semibold text-slate-500 dark:text-zinc-400 text-center">Trips</span>
         </div>
         {vehicles.map((v) => (
           <div key={v.plate} className="grid grid-cols-[1fr_auto_auto] gap-x-4 items-center px-4 py-3 border-b border-slate-100 dark:border-white/[0.03] last:border-b-0">
@@ -100,7 +100,7 @@ function FleetTab() {
               <span className={`h-2 w-2 shrink-0 rounded-full ${statusDot[v.status]}`} />
               <div>
                 <div className="text-[11px] font-mono font-semibold text-slate-700 dark:text-zinc-200">{v.plate}</div>
-                <div className="text-[10px] text-slate-400 dark:text-zinc-600">{v.model}</div>
+                <div className="text-[10px] text-slate-500 dark:text-zinc-400">{v.model}</div>
               </div>
             </div>
             <div className="flex flex-col items-center">
@@ -126,7 +126,7 @@ function AnalyticsTab() {
     <motion.div key="analytics" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
       <div className="rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] p-4">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500">Trips This Week</span>
+          <span className="text-[10px] uppercase tracking-widest font-semibold text-slate-500 dark:text-zinc-400">Trips This Week</span>
           <span className="font-mono text-xs font-bold text-emerald-500">+18% vs last week</span>
         </div>
         {/* Bar chart */}
@@ -141,7 +141,7 @@ function AnalyticsTab() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: i * 0.07 }}
                 style={{ minHeight: "4px" }}
               />
-              <span className="text-[8px] font-mono text-slate-400 dark:text-zinc-600">{days[i].slice(0, 1)}</span>
+              <span className="text-[8px] font-mono text-slate-500 dark:text-zinc-400">{days[i].slice(0, 1)}</span>
             </div>
           ))}
         </div>
@@ -154,7 +154,7 @@ function AnalyticsTab() {
           ].map((m) => (
             <div key={m.label} className="text-center">
               <div className="font-mono text-base font-bold text-slate-800 dark:text-white">{m.value}</div>
-              <div className="text-[9px] uppercase tracking-wider text-slate-400 dark:text-zinc-600 mt-0.5">{m.label}</div>
+              <div className="text-[9px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-0.5">{m.label}</div>
             </div>
           ))}
         </div>
@@ -183,7 +183,7 @@ export function DashboardMock({ activeTab: controlledTab }) {
           <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/60" />
         </div>
         <div className="flex items-center gap-2">
-          <div className="text-[10px] font-mono text-slate-400 dark:text-zinc-600 tracking-wider">headgreen.in/admin</div>
+          <div className="text-[10px] font-mono text-slate-500 dark:text-zinc-400 tracking-wider">headgreen.in/admin</div>
           <span className="flex items-center gap-1 text-[9px] font-mono font-semibold text-emerald-500">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> LIVE
           </span>
@@ -200,7 +200,7 @@ export function DashboardMock({ activeTab: controlledTab }) {
               "flex-1 rounded-lg px-3 py-1.5 text-[11px] font-semibold capitalize transition-all duration-200",
               activeTab === tab
                 ? "bg-white dark:bg-white/[0.08] text-slate-900 dark:text-white shadow-sm"
-                : "text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-300",
+                : "text-slate-500 dark:text-zinc-400 hover:text-slate-700 dark:hover:text-zinc-300",
             ].join(" ")}
           >
             {tab}

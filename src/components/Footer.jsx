@@ -143,15 +143,15 @@ export default function Footer() {
 
         {/* 4. CLEAN BOTTOM LEDGER */}
         <div className="mt-16 pt-8 border-t border-slate-200/50 dark:border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs tracking-wide text-slate-500 dark:text-zinc-500">
+          <div className="text-xs tracking-wide text-slate-500 dark:text-zinc-400">
             &copy; {new Date().getFullYear()} HeadGreen!&trade; All rights reserved.
           </div>
-          <div className="flex items-center gap-6 text-xs text-slate-500 dark:text-zinc-500">
+          <div className="flex items-center gap-6 text-xs text-slate-500 dark:text-zinc-400">
             <Link to="/privacy" className="hover:text-emerald-500 dark:hover:text-teal-400 transition-colors duration-200">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-emerald-500 dark:hover:text-teal-400 transition-colors duration-200">Terms of Service</Link>
           </div>
         </div>
-        <div className="mt-6 text-center text-xs text-slate-400 dark:text-zinc-600">
+        <div className="mt-6 text-center text-xs text-slate-500 dark:text-zinc-400">
           HeadGreen!&trade; and the HeadGreen logo are trademarks of HeadGreen Mobility.
         </div>
 

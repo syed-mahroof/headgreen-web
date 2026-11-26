@@ -64,7 +64,7 @@ const FLEET = [
     badge:         "Solar-Charged · Battery-Optimised",
     image:         imgTigorEV,
     accent:        "#059669",   // emerald-600
-    hoverTextDark: false,       // white text on hover (dark green bg)
+    hoverTextDark: true,        // white on emerald-600 is only 3.8:1
   },
   {
     // ── 2. SUV ──────────────────────────────────────────────────
@@ -120,25 +120,32 @@ const FLEET = [
   },
 ];
 
-// ─── Hover contrast helper ────────────────────────────────────────
-// hoverTextDark = true  → bright accent bg → deep black text
-// hoverTextDark = false → dark accent bg   → white text
-function hc(dark) {
-  const a = "group-data-[active=true]:";
-  return {
-    h3:      dark ? `lg:group-hover:text-slate-950 ${a}text-slate-950` : `lg:group-hover:text-white ${a}text-white`,
-    sub:     dark ? `lg:group-hover:text-slate-800 ${a}text-slate-800` : `lg:group-hover:text-white/90 ${a}text-white/90`,
-    muted:   dark ? `lg:group-hover:text-slate-700 ${a}text-slate-700` : `lg:group-hover:text-white/75 ${a}text-white/75`,
-    pill:    dark
-      ? `lg:group-hover:bg-black/10 lg:group-hover:text-slate-900 ${a}bg-black/10 ${a}text-slate-900`
-      : `lg:group-hover:bg-white/20 lg:group-hover:text-white ${a}bg-white/20 ${a}text-white`,
-    check:   dark ? `lg:group-hover:text-slate-900 ${a}text-slate-900` : `lg:group-hover:text-white ${a}text-white`,
-    border:  dark ? `lg:group-hover:border-black/12 ${a}border-black/12` : `lg:group-hover:border-white/20 ${a}border-white/20`,
-    evBadge: dark
-      ? `lg:group-hover:bg-black/12 lg:group-hover:text-slate-900 ${a}bg-black/12 ${a}text-slate-900`
-      : `lg:group-hover:bg-white/20 lg:group-hover:text-white ${a}bg-white/20 ${a}text-white`,
-  };
-}
+// ─── Hover / tapped contrast helper ───────────────────────────────
+// Desktop hover and the mobile tapped state (data-active) paint the card in
+// its accent colour; these classes keep every text level ≥4.5:1 on it.
+// Class names MUST stay written out in full: Tailwind only generates classes
+// it finds as literal strings (a `${prefix}text-white` template never ships).
+// hoverTextDark = true  → bright accent → near-black text
+// hoverTextDark = false → deep accent   → white text
+const HC_DARK = {
+  h3:      "lg:group-hover:text-slate-950 group-data-[active=true]:text-slate-950",
+  sub:     "lg:group-hover:text-slate-950 group-data-[active=true]:text-slate-950",
+  muted:   "lg:group-hover:text-slate-900 group-data-[active=true]:text-slate-900",
+  pill:    "lg:group-hover:bg-white/25 lg:group-hover:text-slate-950 group-data-[active=true]:bg-white/25 group-data-[active=true]:text-slate-950",
+  check:   "lg:group-hover:text-slate-950 group-data-[active=true]:text-slate-950",
+  border:  "lg:group-hover:bg-black/15 group-data-[active=true]:bg-black/15",
+  evBadge: "lg:group-hover:bg-white/25 lg:group-hover:text-slate-950 group-data-[active=true]:bg-white/25 group-data-[active=true]:text-slate-950",
+};
+const HC_LIGHT = {
+  h3:      "lg:group-hover:text-white group-data-[active=true]:text-white",
+  sub:     "lg:group-hover:text-white group-data-[active=true]:text-white",
+  muted:   "lg:group-hover:text-white/90 group-data-[active=true]:text-white/90",
+  pill:    "lg:group-hover:bg-black/20 lg:group-hover:text-white group-data-[active=true]:bg-black/20 group-data-[active=true]:text-white",
+  check:   "lg:group-hover:text-white group-data-[active=true]:text-white",
+  border:  "lg:group-hover:bg-white/20 group-data-[active=true]:bg-white/20",
+  evBadge: "lg:group-hover:bg-black/20 lg:group-hover:text-white group-data-[active=true]:bg-black/20 group-data-[active=true]:text-white",
+};
+const hc = (dark) => (dark ? HC_DARK : HC_LIGHT);
 
 // ─── Desktop 3D tilt ─────────────────────────────────────────────
 // Mouse-only, max 6°, written straight to style (no re-render per move).
@@ -229,7 +236,7 @@ function FleetCard({ card, index, cardWidth, isActive, onClick }) {
           {/* Model subtitle */}
           <p
             className={`mt-0.5 font-mono text-[11px] tracking-wide
-              text-slate-400/80 dark:text-zinc-600
+              text-slate-500 dark:text-zinc-400
               transition-none lg:transition-colors lg:duration-300 ${contrast.muted}`}
           >
             {card.model}
@@ -238,8 +245,8 @@ function FleetCard({ card, index, cardWidth, isActive, onClick }) {
           {/* Tech badge line */}
           {card.badge && (
             <p
-              className={`mt-2 text-[9px] uppercase tracking-[0.18em] font-mono
-                text-slate-400/60 dark:text-zinc-700
+              className={`mt-2 text-[10px] uppercase tracking-[0.18em] font-mono
+                text-slate-500 dark:text-zinc-400/80
                 transition-none lg:transition-colors lg:duration-300 ${contrast.muted}`}
             >
               {card.badge}
@@ -475,7 +482,7 @@ export default function Fleet() {
             comfort
           </span>
         </h2>
-        <p className="mt-4 text-base text-slate-500 dark:text-zinc-500 leading-relaxed max-w-xl">
+        <p className="mt-4 text-base text-slate-500 dark:text-zinc-400 leading-relaxed max-w-xl">
           Five solar-charged EV tiers. Drag or use the arrows to explore the fleet.
         </p>
       </Reveal>
@@ -536,7 +543,7 @@ export default function Fleet() {
       </div>
 
       {/* ── Mobile swipe hint ─────────────────────────────────── */}
-      <p className="mt-6 text-center text-[10px] uppercase tracking-[0.22em] text-slate-400/50 dark:text-zinc-700 font-mono select-none sm:hidden">
+      <p className="mt-6 text-center text-[10px] uppercase tracking-[0.22em] text-slate-500 dark:text-zinc-400 font-mono select-none sm:hidden">
         ← Swipe to explore →
       </p>
     </section>
